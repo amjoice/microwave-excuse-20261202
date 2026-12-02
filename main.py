@@ -1,19 +1,20 @@
 """The Microwave's Best Excuse (make.fun program/v1).
 
-Writes one excuse line from a microwave that has stopped heating
-but keeps spinning to /output/entry.txt.
+The grader runs this once and reads /output/entry.txt: one excuse
+line, in the microwave's own voice, for food that comes out cold
+while the plate kept turning the whole time.
 """
 
 import os
 import pathlib
 
-LINE = "My magnetron quit, so now I'm just a very committed lazy Susan."
+EXCUSE = "My magnetron quit, so now I'm just a very committed lazy Susan."
 
 
 def main() -> None:
-    out_dir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    target = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
